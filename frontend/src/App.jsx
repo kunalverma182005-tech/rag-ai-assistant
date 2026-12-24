@@ -73,6 +73,30 @@ function App() {
       <header>
         <GraduationCap size={32} />
         <h1>AI Teaching Assistant</h1>
+        <div className="educational-disclaimer">
+  <strong>
+    Personal Learning & Technical Demonstration
+  </strong>
+
+  <span>
+    Non-commercial project. Not for sale or monetization.
+  </span>
+
+  <span>
+    Lecture credits: MIT OpenCourseWare ·
+    <a
+      href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      CC BY-NC-SA
+    </a>
+  </span>
+
+  <span>
+    Independent project. Not affiliated with MIT.
+  </span>
+</div>
       </header>
 
       <LecturePlayer />
