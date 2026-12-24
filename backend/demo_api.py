@@ -1,4 +1,8 @@
 ﻿import os
+from collections import deque
+from threading import Lock
+from time import monotonic
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -14,8 +18,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"]
+    allow_headers=["Content-Type"],
 )
+
+requests = deque()
+lock = Lock()
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
@@ -30,6 +37,20 @@ def status():
 
 @app.post("/chat")
 def chat(request: ChatRequest):
+    with lock:
+        now = monotonic()
+
+        while requests and now - requests[0] >= 86400:
+            requests.popleft()
+
+        if len(requests) >= 100:
+            raise HTTPException(429, "Daily demo limit reached")
+
+        if sum(now - t < 60 for t in requests) >= 5:
+            raise HTTPException(429, "Please try again in a minute")
+
+        requests.append(now)
+
     try:
         return generate_answer(request.question)
     except Exception:
