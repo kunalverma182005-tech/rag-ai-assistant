@@ -53,7 +53,16 @@ def chat(request: ChatRequest):
 
     try:
         return generate_answer(request.question)
-    except Exception:
+
+    except Exception as e:
+        print(
+            "AI service error:",
+            type(e).__name__,
+            "Status:",
+            getattr(e, "status_code", None),
+            flush=True
+        )
+
         raise HTTPException(
             status_code=503,
             detail="AI service temporarily unavailable"
