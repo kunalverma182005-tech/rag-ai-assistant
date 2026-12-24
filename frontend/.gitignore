@@ -1,0 +1,39 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+.venv-1/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+
+# Media files
+VIDEOS/
+AUDIOS/
+*.mp4
+*.mp3
+
+# Generated database and embeddings
+chroma_db/
+*.pkl
+
+# FFmpeg binaries
+*.exe
+*.dll
+
+# Generated responses
+response.txt
+
+# Temporary files
+tempCodeRunnerFile.py
+*.log
