@@ -6,7 +6,7 @@ from time import monotonic
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from demo_rag import generate_answer
+from lecture_rag import generate_answer
 
 app = FastAPI(title="AI Teaching Assistant")
 

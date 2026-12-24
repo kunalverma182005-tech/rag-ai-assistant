@@ -100,6 +100,36 @@ function App() {
             <ReactMarkdown>
               {message.content}
             </ReactMarkdown>
+            {message.sources?.length > 0 && (
+  <div className="lecture-sources">
+    <h4>Relevant Lecture Sections</h4>
+
+    {message.sources.map((source, i) => {
+      const videoId = {
+        "3": "lzYrMcI92kw",
+        "5": "OF2sr5e7PrY"
+      }[source.number];
+
+      const seconds = Math.floor(source.start);
+      const minutes = Math.floor(seconds / 60);
+      const remaining = String(seconds % 60).padStart(2, "0");
+
+      if (!videoId || !Number.isFinite(seconds)) return null;
+
+      return (
+        <div key={i}>
+          <a
+            href={`https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Lecture {source.number} — {minutes}:{remaining}
+          </a>
+        </div>
+      );
+    })}
+  </div>
+)}
           </div>
         ))}
 
