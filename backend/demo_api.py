@@ -59,7 +59,9 @@ def chat(request: ChatRequest):
             "AI service error:",
             type(e).__name__,
             "Status:",
-            getattr(e, "status_code", None),
+           getattr(e, "code", getattr(e, "status_code", None)),
+           "Reason:",
+           getattr(e, "status", None),
             flush=True
         )
 
