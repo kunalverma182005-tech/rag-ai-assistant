@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "topic": "Python",
+    "text": "Python is a high-level programming language used in AI, data science and web development."
+  },
+  {
+    "id": "2",
+    "topic": "While Loop",
+    "text": "A while loop executes a block of code repeatedly while its condition is true."
+  },
+  {
+    "id": "3",
+    "topic": "For Loop",
+    "text": "A for loop iterates over a sequence such as a list, string or range."
+  },
+  {
+    "id": "4",
+    "topic": "Functions",
+    "text": "A function is a reusable block of code defined using the def keyword."
+  },
+  {
+    "id": "5",
+    "topic": "Lists",
+    "text": "A Python list is an ordered and mutable collection of elements."
+  },
+  {
+    "id": "6",
+    "topic": "Dictionaries",
+    "text": "A dictionary stores data in key-value pairs."
+  },
+  {
+    "id": "7",
+    "topic": "Recursion",
+    "text": "Recursion occurs when a function calls itself to solve a problem."
+  },
+  {
+    "id": "8",
+    "topic": "Exception Handling",
+    "text": "Python uses try and except blocks to handle runtime exceptions."
+  }
+]

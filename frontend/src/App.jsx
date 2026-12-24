@@ -3,7 +3,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Send, GraduationCap } from "lucide-react";
 import "./App.css";
-import LecturePlayer from "./LecturePlayer";
+
 
 function App() {
   const [question, setQuestion] = useState("");
@@ -27,9 +27,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/chat",
-        {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/chat`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -76,7 +74,7 @@ function App() {
         <h1>AI Teaching Assistant</h1>
       </header>
 
-      <LecturePlayer />
+      <p>Portfolio Demo — Python AI Tutor (Limited Dataset)</p>
 
       <div className="chat-container">
         {messages.length === 0 && (
