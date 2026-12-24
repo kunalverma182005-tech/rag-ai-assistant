@@ -3,6 +3,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Send, GraduationCap } from "lucide-react";
 import "./App.css";
+import LecturePlayer from "./LecturePlayer";
 
 
 function App() {
@@ -74,7 +75,7 @@ function App() {
         <h1>AI Teaching Assistant</h1>
       </header>
 
-      <p>Portfolio Demo — Python AI Tutor (Limited Dataset)</p>
+      <LecturePlayer />
 
       <div className="chat-container">
         {messages.length === 0 && (
